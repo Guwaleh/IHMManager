@@ -1,0 +1,38 @@
+name: .NET Tests
+
+# 1. This tells GitHub WHEN to run the tests
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    # 2. This creates a temporary Linux server to run your code
+    runs-on: ubuntu-latest
+
+    steps:
+    # 3. Downloads your repository code onto the temporary server
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    # 4. Installs .NET 8 (matching your Api.Tests.csproj)
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+
+    # 5. Downloads all your NuGet packages (like xUnit, Moq, FluentAssertions)
+    - name: Restore dependencies
+      run: dotnet restore
+
+    # 6. Compiles the code to make sure there are no syntax errors
+    - name: Build
+      run: dotnet build --no-restore --configuration Release
+
+    # 7. Executes all the tests in your Api.Tests folder
+    - name: Run Tests
+      run: dotnet test --no-build --configuration Release --verbosity normal

@@ -1,0 +1,15 @@
+[Bb]in/
+[Oo]bj/
+[Nn]ode_modules/
+[Pp]ackage-lock.json/
+[Mm]igrations/
+.claude/
+
+# macOS system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

@@ -1,0 +1,7 @@
+@Api_HostAddress = http://localhost:5290
+
+# Fetches the OpenAPI spec — a quick way to confirm the API is up (no auth required).
+GET {{Api_HostAddress}}/swagger/v1/swagger.json
+Accept: application/json
+
+###
